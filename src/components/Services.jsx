@@ -99,20 +99,7 @@ export default function Services() {
       />
 
       <div className="shell relative z-10">
-        <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/20 pt-4">
-            <div className="flex items-center gap-3">
-              <span className="eyebrow text-ink/80">01</span>
-              <span className="h-px w-9 bg-ink/25" />
-              <span className="eyebrow text-ink/55">Servicios</span>
-            </div>
-            <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-ink/40">
-              4 servicios / 2 disciplinas
-            </span>
-          </div>
-        </Reveal>
-
-        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-16">
           <Reveal delay={80}>
             <h2 className="max-w-[760px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.96] tracking-[-0.045em] text-ink">
               Lo que hacemos,

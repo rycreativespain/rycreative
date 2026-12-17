@@ -65,12 +65,12 @@ export default function Navbar() {
       <div className="shell flex h-[72px] items-center justify-between gap-6 lg:h-[82px]">
         <Logo />
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex xl:gap-9">
+        <nav aria-label="Navegación principal" className="hidden items-center gap-3 lg:flex xl:gap-4">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="nav-link"
+              className="nav-link text-[10px] xl:text-[11px]"
               data-active={active === item.href}
               onClick={() => setActive(item.href)}
             >
@@ -159,7 +159,7 @@ export default function Navbar() {
             aria-label="Navegación móvil"
             className="shell flex flex-col gap-1 border-t border-ink/15 py-4"
           >
-            {navItems.map((item, index) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -172,9 +172,6 @@ export default function Navbar() {
                 }`}
               >
                 <span>{item.label}</span>
-                <span className="font-mono text-[9px] tracking-[0.14em] text-ink/35">
-                  0{index + 1}
-                </span>
               </a>
             ))}
             <a

@@ -1,6 +1,7 @@
 import { StudioSeal } from './Brand'
 import Reveal from './Reveal'
-import { Quote, Star } from './Icons'
+import { Quote } from './Icons'
+import { testimonials } from '../data'
 
 function createStampMask(width = 1200, height = 760, step = 30, radius = 7) {
   const holes = []
@@ -22,23 +23,17 @@ const stampMask = createStampMask()
 
 export default function Testimonial() {
   return (
-    <section className="postal-stripes grain relative overflow-hidden border-y border-ink py-20 sm:py-24 lg:py-28">
+    <section id="testimonio" className="postal-stripes grain relative overflow-hidden border-y border-ink py-20 sm:py-24 lg:py-28">
       <div className="shell relative z-10">
         <Reveal>
-          <div className="mx-auto flex max-w-[880px] flex-col items-center text-center">
-            <div className="inline-flex items-center gap-3 rounded-full border border-ink/20 bg-blush/85 px-3.5 py-1.5 backdrop-blur-sm">
-              <span className="eyebrow text-ink/80">03</span>
-              <span className="h-px w-6 bg-ink/25" />
-              <span className="eyebrow text-ink/55">Testimonio</span>
-            </div>
-            <h2 className="mt-6 max-w-[780px] font-display text-[clamp(2.45rem,4.8vw,4.2rem)] font-medium leading-[1] tracking-[-0.04em] text-ink">
-              Lo que pasa cuando todo habla <span className="italic">el mismo idioma.</span>
-            </h2>
-          </div>
+          <h2 className="mx-auto max-w-[780px] text-center font-display text-[clamp(2.45rem,4.8vw,4.2rem)] font-medium leading-[1] tracking-[-0.04em] text-ink">
+            Lo que pasa cuando todo habla <span className="italic">el mismo idioma.</span>
+          </h2>
         </Reveal>
 
-        <Reveal delay={120}>
-          <div className="mx-auto mt-12 max-w-[940px] -rotate-[0.65deg] sm:mt-14">
+        {testimonials.map((testimonial, index) => (
+          <Reveal key={testimonial.id} delay={120 + index * 100}>
+            <div className="mx-auto mt-12 max-w-[940px] -rotate-[0.65deg] sm:mt-14">
             <div
               className="stamp-card relative bg-blush"
               style={{
@@ -62,57 +57,44 @@ export default function Testimonial() {
                   />
                 </svg>
 
-                <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
-                  <div className="flex items-center gap-2 font-mono text-[7px] uppercase tracking-[0.18em] text-ink/50 sm:text-[8px]">
-                    <Star className="h-3 w-3 text-lilac" />
-                    Testimonio / Nº 001
-                  </div>
-                  <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-ink/40 sm:text-[8px]">
-                    Para: tu próximo proyecto
-                  </span>
-                </div>
+                <p className="mt-5 rounded-lg border border-ink/20 bg-sky/50 px-3 py-2 font-mono text-[8px] leading-[1.6] text-ink/75">
+                  {testimonial.verification}
+                </p>
 
                 <Quote className="mt-7 h-8 w-8 text-lilac sm:mt-8 sm:h-9 sm:w-9" />
 
                 <blockquote className="mt-4 max-w-[760px] font-display text-[clamp(1.55rem,3.3vw,2.55rem)] font-medium leading-[1.22] tracking-[-0.025em] text-ink">
-                  “RY CREATIVE no diseñó solo nuestra plataforma: ordenó la forma en que pensamos el
-                  producto. Hoy tenemos un sistema que escala y una marca que,{' '}
-                  <span className="italic">por fin, se siente nuestra.</span>”
+                  {testimonial.quote}
                 </blockquote>
 
                 <div className="mt-9 flex flex-col items-start justify-between gap-7 border-t border-ink/15 pt-6 sm:mt-11 sm:flex-row sm:items-end">
                   <div className="flex items-center gap-4">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink/30 bg-sky font-display text-[17px] italic text-ink">
-                      CM
+                    <span
+                      role="img"
+                      aria-label={`Iniciales de ${testimonial.name}; foto pendiente de confirmar`}
+                      className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink/30 bg-sky font-display text-[17px] italic text-ink"
+                    >
+                      {testimonial.initials}
                     </span>
                     <div>
                       <p className="font-display text-[22px] italic leading-none text-ink">
-                        Carla Méndez
+                        {testimonial.name}
                       </p>
                       <p className="mt-2 font-mono text-[7px] uppercase leading-[1.6] tracking-[0.15em] text-ink/45 sm:text-[7.5px]">
-                        Co-fundadora &amp; COO · Aluna
-                        <br />
-                        Plataforma + identidad visual
+                        {testimonial.role}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-end gap-4 self-end">
-                    <div className="hidden text-right sm:block">
-                      <span className="block font-mono text-[7px] uppercase tracking-[0.16em] text-ink/35">
-                        Recibido
-                      </span>
-                      <span className="mt-1 block font-mono text-[7.5px] uppercase tracking-[0.14em] text-ink/55">
-                        Madrid · 15/03/2026
-                      </span>
-                    </div>
+                  <div className="self-end">
                     <StudioSeal className="h-[88px] w-[88px] sm:h-[96px] sm:w-[96px]" />
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </Reveal>
+            </div>
+          </Reveal>
+        ))}
 
         <Reveal delay={160}>
           <p className="mx-auto mt-10 max-w-[520px] text-center font-mono text-[7.5px] uppercase leading-[1.7] tracking-[0.16em] text-ink/45 sm:text-[8px]">

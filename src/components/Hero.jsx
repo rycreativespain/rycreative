@@ -2,7 +2,7 @@ import { EditorialImage } from './EditorialImage'
 import { StudioSeal } from './Brand'
 import Reveal from './Reveal'
 import { ArrowRight, ArrowUpRight, Asterisk, Star } from './Icons'
-import { heroImages } from '../data'
+import { heroImages, heroMetrics } from '../data'
 
 function BrowserMockup() {
   return (
@@ -51,7 +51,7 @@ function BrowserMockup() {
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="font-mono text-[5.5px] uppercase tracking-[0.16em] text-ink/45 sm:text-[6px]">
-                Overview / Q2
+                Panel / [TODO: periodo]
               </span>
               <p className="mt-0.5 font-display text-[14px] font-medium leading-none text-ink sm:text-[18px]">
                 Buen día, Atlas.
@@ -59,7 +59,7 @@ function BrowserMockup() {
             </div>
             <span className="flex items-center gap-1 rounded-full border border-ink/20 bg-blush px-1.5 py-0.5 font-mono text-[5px] uppercase tracking-[0.12em] text-ink/60 sm:text-[5.5px]">
               <span className="h-1 w-1 rounded-full bg-lilac" />
-              Live
+              Demo
             </span>
           </div>
 
@@ -70,9 +70,9 @@ function BrowserMockup() {
               </span>
               <div className="mt-0.5 flex items-end justify-between">
                 <span className="font-display text-[15px] leading-none text-ink sm:text-[18px]">
-                  24.8k
+                  {heroMetrics.revenue}
                 </span>
-                <span className="font-mono text-[5px] text-ink/55 sm:text-[6px]">+18%</span>
+                <span className="font-mono text-[5px] text-ink/55 sm:text-[6px]">—</span>
               </div>
             </div>
             <div className="rounded-[8px] border border-ink/15 bg-rose px-2 py-1.5 sm:px-2.5 sm:py-2">
@@ -81,9 +81,9 @@ function BrowserMockup() {
               </span>
               <div className="mt-0.5 flex items-end justify-between">
                 <span className="font-display text-[15px] leading-none text-ink sm:text-[18px]">
-                  128
+                  {heroMetrics.projects}
                 </span>
-                <span className="font-mono text-[5px] text-ink/55 sm:text-[6px]">+12</span>
+                <span className="font-mono text-[5px] text-ink/55 sm:text-[6px]">—</span>
               </div>
             </div>
           </div>
@@ -93,7 +93,7 @@ function BrowserMockup() {
               <span className="font-mono text-[5px] uppercase tracking-[0.12em] text-ink/45 sm:text-[5.5px]">
                 Actividad
               </span>
-              <span className="font-mono text-[5px] text-ink/50 sm:text-[5.5px]">Últimos 6 meses</span>
+              <span className="font-mono text-[5px] text-ink/50 sm:text-[5.5px]">[TODO: periodo]</span>
             </div>
             <svg viewBox="0 0 220 52" className="mt-1.5 h-9 w-full sm:h-11" aria-hidden="true">
               <path d="M0 13h220M0 27h220M0 41h220" stroke="#1F2547" strokeOpacity="0.08" />
@@ -157,7 +157,7 @@ function HeroCollage() {
           />
           <div className="flex items-center justify-between gap-2 px-1.5 py-2">
             <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-ink/60">
-              Aluna / 2025
+              Aluna / [TODO: año real]
             </span>
             <div className="flex gap-1">
               {['#1F2547', '#C58CDB', '#83A6CE', '#FCE9F0'].map((color) => (
@@ -178,7 +178,7 @@ function HeroCollage() {
 
       <div className="absolute right-0 top-[5%] z-20 w-[90%] rotate-[1.8deg] transition-transform duration-700 ease-out group-hover/collage:-translate-y-1 group-hover/collage:rotate-[1deg] sm:w-[86%]">
         <span className="absolute -top-3 left-4 z-10 rounded-full border border-ink bg-blush px-2.5 py-0.5 font-mono text-[6px] uppercase tracking-[0.16em] text-ink/60">
-          Software / 01
+          Software
         </span>
         <BrowserMockup />
       </div>
@@ -189,6 +189,7 @@ function HeroCollage() {
           alt="Papelería y piezas de marca sobre una mesa"
           variant="identity"
           className="aspect-[4/3] rounded-[9px]"
+          priority
         />
         <div className="flex items-center justify-between px-1.5 py-1.5">
           <span className="font-mono text-[5.5px] uppercase tracking-[0.16em] text-ink/55">
@@ -229,7 +230,6 @@ function HeroCollage() {
         className="absolute right-[4%] top-[1%] hidden items-center gap-1.5 font-mono text-[7px] uppercase tracking-[0.18em] text-ink/45 sm:flex"
       >
         <span className="h-1 w-1 rounded-full bg-ink/40" />
-        Collage / 01
       </span>
     </div>
   )
@@ -253,17 +253,8 @@ export default function Hero() {
 
       <div className="shell relative z-10 grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-8 lg:pb-20 lg:pt-12 xl:gap-12">
         <div className="relative z-20">
-          <Reveal>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="pulse-dot h-2 w-2 rounded-full bg-lilac" />
-              <span className="eyebrow text-ink/80">// Software &amp; Identidad Visual</span>
-              <span className="hidden h-px w-12 bg-ink/20 sm:block" />
-              <span className="eyebrow text-ink/45">ES / UE</span>
-            </div>
-          </Reveal>
-
           <Reveal delay={80}>
-            <h1 className="mt-6 font-display text-[clamp(3.4rem,7.5vw,6.15rem)] font-medium leading-[0.83] tracking-[-0.055em] text-ink sm:mt-8">
+            <h1 className="font-display text-[clamp(3.4rem,7.5vw,6.15rem)] font-medium leading-[0.83] tracking-[-0.055em] text-ink">
               <span className="block">Código con</span>
               <span className="relative inline-block italic">
                 criterio.

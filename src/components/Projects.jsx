@@ -24,6 +24,11 @@ function ProjectCard({ project, index }) {
               <span className="rounded-full border border-ink/20 bg-blush/90 px-2.5 py-1 font-mono text-[6.5px] uppercase tracking-[0.16em] text-ink/60 backdrop-blur-sm">
                 Caso / {project.number}
               </span>
+              {project.conceptual && (
+                <span className="rounded-full border border-ink/20 bg-lilac px-2.5 py-1 font-mono text-[6.5px] uppercase tracking-[0.12em] text-ink">
+                  Proyecto conceptual
+                </span>
+              )}
             </div>
             <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
               <span className="rounded-full border border-blush/25 bg-ink/55 px-2.5 py-1 font-mono text-[6.5px] uppercase tracking-[0.15em] text-blush/85 backdrop-blur-sm">
@@ -68,6 +73,9 @@ function ProjectCard({ project, index }) {
           <p className="mt-3 max-w-[340px] font-display text-[17px] italic leading-[1.4] text-ink/55">
             {project.note}
           </p>
+          <p className="mt-4 rounded-lg border border-ink/20 bg-sky/35 px-3 py-2 font-mono text-[8px] leading-[1.6] text-ink/75">
+            {project.provisionalNote}
+          </p>
         </div>
       </article>
     </Reveal>
@@ -76,37 +84,24 @@ function ProjectCard({ project, index }) {
 
 export default function Projects() {
   return (
-    <section id="portafolio" className="relative overflow-hidden bg-blush py-20 sm:py-24 lg:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-8 -translate-x-1/2 font-display text-[20vw] font-semibold leading-none tracking-[-0.08em] text-ink/[0.035]"
-      >
-        04
-      </div>
+    <section id="trabajo" className="relative overflow-hidden bg-blush py-20 sm:py-24 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-20 bottom-16 h-64 w-64 rounded-full border border-ink/10"
       />
 
       <div className="shell relative z-10">
-        <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/20 pt-4">
-            <div className="flex items-center gap-3">
-              <span className="eyebrow text-ink/80">04</span>
-              <span className="h-px w-9 bg-ink/25" />
-              <span className="eyebrow text-ink/55">Trabajo reciente</span>
-            </div>
-            <a
-              href="mailto:hola@rycreative.es?subject=Quiero%20ver%20el%20portfolio%20completo"
-              className="link-underline flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/50 transition-colors hover:text-ink"
-            >
-              Pedir portfolio completo
-              <ArrowUpRight className="h-3 w-3" />
-            </a>
-          </div>
-        </Reveal>
+        <div className="mb-8 flex justify-end lg:mb-10">
+          <a
+            href="mailto:hola@rycreative.es?subject=Quiero%20ver%20el%20portfolio%20completo"
+            className="link-underline flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/65 transition-colors hover:text-ink"
+          >
+            Pedir portfolio completo
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
+        </div>
 
-        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
           <Reveal delay={80}>
             <h2 className="max-w-[760px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
               Diseño y código,
@@ -122,7 +117,7 @@ export default function Projects() {
               </p>
               <span className="mt-5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
                 <Star className="h-3 w-3 text-lilac" />
-                Selección 2025 — 2026
+                Selección provisional
               </span>
             </div>
           </Reveal>

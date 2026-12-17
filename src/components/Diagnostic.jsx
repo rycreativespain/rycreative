@@ -11,7 +11,7 @@ const icons = {
 
 export default function Diagnostic() {
   return (
-    <section className="on-dark relative overflow-hidden bg-ink py-20 text-blush sm:py-24 lg:py-28">
+    <section id="diagnostico" className="on-dark relative overflow-hidden bg-ink py-20 text-blush sm:py-24 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:linear-gradient(to_right,#FCE9F0_1px,transparent_1px),linear-gradient(to_bottom,#FCE9F0_1px,transparent_1px)] [background-size:72px_72px]"
@@ -30,20 +30,7 @@ export default function Diagnostic() {
       />
 
       <div className="shell relative z-10">
-        <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-blush/20 pt-4">
-            <div className="flex items-center gap-3">
-              <span className="eyebrow text-blush/80">02</span>
-              <span className="h-px w-9 bg-blush/25" />
-              <span className="eyebrow text-blush/55">Diagnóstico</span>
-            </div>
-            <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-blush/35">
-              ¿Te reconoces?
-            </span>
-          </div>
-        </Reveal>
-
-        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
           <Reveal delay={80}>
             <h2 className="max-w-[780px] font-display text-[clamp(2.7rem,5.2vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.045em] text-blush">
               Dinos si este es el <span className="italic text-lilac">punto</span>

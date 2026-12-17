@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { heroMetrics } from '../data'
 
 function FallbackArt({ variant = 'brand' }) {
   if (variant === 'software') {
@@ -25,11 +26,13 @@ function FallbackArt({ variant = 'brand' }) {
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-lg border border-ink/15 bg-sky p-2">
                   <div className="h-1 w-8 rounded bg-ink/30" />
-                  <div className="mt-2 font-display text-lg leading-none text-ink">24.8k</div>
+                  <div className="mt-2 break-words font-mono text-[7px] leading-tight text-ink">
+                    {heroMetrics.revenue}
+                  </div>
                 </div>
                 <div className="rounded-lg border border-ink/15 bg-rose p-2">
                   <div className="h-1 w-8 rounded bg-ink/30" />
-                  <div className="mt-2 font-display text-lg leading-none text-ink">+18%</div>
+                  <div className="mt-2 font-mono text-[7px] leading-tight text-ink">—</div>
                 </div>
               </div>
               <div className="flex flex-1 items-end gap-1 rounded-lg border border-ink/15 bg-blush p-2.5">
@@ -89,7 +92,7 @@ function FallbackArt({ variant = 'brand' }) {
           ))}
         </div>
         <span className="absolute bottom-6 right-5 font-mono text-[7px] uppercase tracking-[0.18em] text-blush/80">
-          Sistema / 2025
+          Sistema / [TODO: año real]
         </span>
       </div>
     )
@@ -165,6 +168,7 @@ export function EditorialImage({
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${

@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { studioConfig } from '../data'
 
 export function Logo({ light = false, className = '' }) {
   return (
@@ -29,7 +30,8 @@ export function Logo({ light = false, className = '' }) {
 export function StudioSeal({
   className = '',
   light = false,
-  label = 'RY CREATIVE · SOFTWARE & IDENTIDAD · DESDE 2019 · ',
+  label = `RY CREATIVE · SOFTWARE & IDENTIDAD · DESDE ${studioConfig.foundingYear} · `,
+  foundingYear = studioConfig.foundingYear,
 }) {
   const rawId = useId()
   const pathId = `seal-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
@@ -87,7 +89,7 @@ export function StudioSeal({
           fontWeight="500"
           letterSpacing="0.8"
         >
-          EST. 2019
+          EST. {foundingYear}
         </text>
       </svg>
     </div>

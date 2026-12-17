@@ -4,10 +4,24 @@ const unsplash = (id, width = 1400) =>
 export const navItems = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Servicios', href: '#servicios' },
-  { label: 'Portafolio', href: '#portafolio' },
+  { label: 'Diagnóstico', href: '#diagnostico' },
+  { label: 'Trabajo reciente', href: '#trabajo' },
+  { label: 'Testimonio', href: '#testimonio' },
   { label: 'Proceso', href: '#proceso' },
+  { label: 'Quiénes somos', href: '#quienes-somos' },
   { label: 'Contacto', href: '#contacto' },
 ]
+
+export const studioConfig = {
+  availability: '[TODO: trimestre actual]',
+  phone: '[TODO: teléfono real]',
+  foundingYear: '[TODO: año de fundación]',
+}
+
+export const heroMetrics = {
+  revenue: '[TODO: ingresos reales]',
+  projects: '[TODO: proyectos reales]',
+}
 
 export const heroImages = {
   identity: unsplash('photo-1561070791-2526d30994b5', 900),
@@ -30,7 +44,7 @@ export const services = [
     image: unsplash('photo-1551288049-bebda4e38f71', 900),
     imageAlt: 'Dashboard de software con métricas y gráficos en una pantalla',
     fallback: 'software',
-    label: 'PLATAFORMA / 2026',
+    label: 'PLATAFORMA / DEMO',
   },
   {
     id: 'logos',
@@ -102,7 +116,7 @@ export const painPoints = [
     number: '02',
     tag: 'PRODUCTO',
     title: 'Una experiencia a la altura',
-    text: 'Tu software funciona, aunque la experiencia de usuario ya no está a la altura de lo que vendés.',
+    text: 'Tu software funciona, aunque la experiencia de usuario ya no está a la altura de lo que vendes.',
     icon: 'cursor',
     color: '#C7D6EB',
     rotate: '2.1deg',
@@ -138,39 +152,81 @@ export const projects = [
     number: '01',
     name: 'Atlas',
     category: 'Plataforma de operaciones',
-    year: '2026',
+    year: '[TODO: año real]',
     tags: ['Web app', 'Design system'],
     image: unsplash('photo-1558655146-d09347e92766', 1200),
     imageAlt: 'Interfaz de una plataforma digital en una pantalla de computadora',
     fallback: 'software',
     color: '#C7D6EB',
     note: 'Una operación compleja, convertida en una experiencia simple.',
+    conceptual: false,
+    provisionalNote: '[TODO: capturas reales / confirmar si es proyecto real o conceptual]',
   },
   {
     id: 'aluna',
     number: '02',
     name: 'Aluna',
     category: 'Identidad visual',
-    year: '2025',
+    year: '[TODO: año real]',
     tags: ['Logotipo', 'Brandbook'],
     image: unsplash('photo-1600508774634-4e11d34730e2', 1200),
     imageAlt: 'Piezas de papelería y branding sobre una mesa de trabajo',
     fallback: 'identity',
     color: '#E5C9D7',
     note: 'Un sistema de marca cálido, preciso y hecho para durar.',
+    conceptual: false,
+    provisionalNote: '[TODO: capturas reales / confirmar si es proyecto real o conceptual]',
   },
   {
     id: 'cauce',
     number: '03',
     name: 'Cauce',
     category: 'Portal de clientes',
-    year: '2025',
+    year: '[TODO: año real]',
     tags: ['UI/UX', 'Frontend'],
     image: unsplash('photo-1581291518857-4e27b48ff24e', 1200),
     imageAlt: 'Diseñador de producto revisando una interfaz en su escritorio',
     fallback: 'ui',
     color: '#C58CDB',
     note: 'Menos fricción para el usuario. Más claridad para el negocio.',
+    conceptual: false,
+    provisionalNote: '[TODO: capturas reales / confirmar si es proyecto real o conceptual]',
+  },
+]
+
+export const testimonials = [
+  {
+    id: 'carla-mendez',
+    quote:
+      '“RY CREATIVE no diseñó solo nuestra plataforma: ordenó la forma en que pensamos el producto. Hoy tenemos un sistema que escala y una marca que, por fin, se siente nuestra.”',
+    name: 'Carla Méndez',
+    role: '[TODO: cargo y empresa]',
+    initials: 'CM',
+    verification: '[TODO: confirmar testimonio real, foto y empresa]',
+  },
+]
+
+export const aboutPeople = [
+  {
+    id: 'yasdiel',
+    name: 'Yasdiel',
+    role: 'Desarrollo y producto',
+    contribution: 'Convierte ideas complejas en productos digitales claros y útiles.',
+    initials: 'YA',
+    image: '[TODO: ruta de la foto de Yasdiel]',
+    imageAlt: 'Retrato de Yasdiel, responsable de desarrollo y producto de RY Creative',
+    links: [],
+  },
+  {
+    id: 'cofundadora',
+    name: '[TODO: nombre de mi esposa]',
+    role: 'Identidad visual y dirección creativa',
+    contribution: 'Da forma a sistemas visuales con intención y coherencia.',
+    initials: '?',
+    image: '[TODO: ruta de la foto de mi esposa]',
+    imageAlt:
+      'Retrato de [TODO: nombre de mi esposa], responsable de identidad visual y dirección creativa',
+    links: [],
   },
 ]
 
