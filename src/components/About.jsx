@@ -71,7 +71,6 @@ function PersonCard({ person, index }) {
 export default function About() {
   return (
     <section
-      id="quienes-somos"
       className="relative overflow-hidden border-y border-ink bg-rose py-20 sm:py-24 lg:py-28"
     >
       <div
@@ -81,11 +80,11 @@ export default function About() {
       <div className="shell relative z-10">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
           <Reveal delay={80}>
-            <h2 className="max-w-[780px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
+            <h1 className="max-w-[780px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
               Desarrollo y marca,
               <br />
               <span className="italic">en la misma mesa.</span>
-            </h2>
+            </h1>
           </Reveal>
           <Reveal delay={160}>
             <p className="max-w-[440px] text-[13.5px] leading-[1.8] text-ink/75">
@@ -123,7 +122,7 @@ export default function About() {
 
         <Reveal delay={160}>
           <a
-            href="#contacto"
+            href="/contacto/"
             className="btn btn-dark group mt-8"
           >
             Hablemos de tu proyecto

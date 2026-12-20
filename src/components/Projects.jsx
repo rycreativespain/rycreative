@@ -35,7 +35,7 @@ function ProjectCard({ project, index }) {
                 {project.year}
               </span>
               <a
-                href="#contacto"
+                href="/contacto/"
                 aria-label={`Hablemos sobre un proyecto como ${project.name}`}
                 className="project-arrow grid h-10 w-10 place-items-center rounded-full border border-ink/20 bg-blush text-ink"
               >
@@ -135,7 +135,7 @@ export default function Projects() {
               ¿Tu proyecto podría estar aquí?
             </p>
             <a
-              href="#contacto"
+              href="/contacto/"
               className="group flex items-center gap-3 text-[12px] font-semibold text-ink"
             >
               Hablemos

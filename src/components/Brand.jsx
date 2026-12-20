@@ -4,7 +4,7 @@ import { studioConfig } from '../data'
 export function Logo({ light = false, className = '' }) {
   return (
     <a
-      href="#inicio"
+      href="/"
       aria-label="RY Creative, volver al inicio"
       className={`group inline-flex items-end gap-2.5 ${className}`}
     >

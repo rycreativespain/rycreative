@@ -11,7 +11,7 @@ const icons = {
 
 export default function Diagnostic() {
   return (
-    <section id="diagnostico" className="on-dark relative overflow-hidden bg-ink py-20 text-blush sm:py-24 lg:py-28">
+    <section className="on-dark relative overflow-hidden bg-ink py-16 text-blush sm:py-20 lg:py-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:linear-gradient(to_right,#FCE9F0_1px,transparent_1px),linear-gradient(to_bottom,#FCE9F0_1px,transparent_1px)] [background-size:72px_72px]"
@@ -32,16 +32,15 @@ export default function Diagnostic() {
       <div className="shell relative z-10">
         <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
           <Reveal delay={80}>
-            <h2 className="max-w-[780px] font-display text-[clamp(2.7rem,5.2vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.045em] text-blush">
-              Dinos si este es el <span className="italic text-lilac">punto</span>
-              <br className="hidden sm:block" /> en el que está tu proyecto...
-            </h2>
+            <h1 className="max-w-[780px] font-display text-[clamp(2.7rem,5.2vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.045em] text-blush">
+              Revisemos qué necesita tu <span className="italic text-lilac">proyecto</span>
+            </h1>
           </Reveal>
           <Reveal delay={160}>
             <div className="lg:pb-1">
               <p className="max-w-[390px] text-[13.5px] leading-[1.75] text-blush/60">
-                No hace falta tenerlo todo resuelto. Solo reconocer el síntoma. Si te identificas con
-                una o más de estas escenas, hay un punto de partida.
+                En 30 minutos podemos hablar de la web, el producto o la identidad visual de tu
+                negocio y aclarar por dónde empezar.
               </p>
               <div className="mt-5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-blush/35">
                 <span className="h-1 w-1 rounded-full bg-lilac" />
@@ -92,8 +91,8 @@ export default function Diagnostic() {
 
         <Reveal delay={120}>
           <div className="mt-14 flex flex-col items-center text-center">
-            <a href="#contacto" className="btn btn-light group px-6 sm:px-7">
-              Reservar diagnóstico
+            <a href="/contacto/" className="btn btn-light group px-6 sm:px-7">
+              Solicitar diagnóstico
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <p className="mt-3.5 font-mono text-[7.5px] uppercase tracking-[0.16em] text-blush/35 sm:text-[8px]">

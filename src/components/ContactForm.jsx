@@ -143,7 +143,7 @@ export default function ContactForm() {
           <label htmlFor="contact-privacy" className="text-[11px] leading-[1.6] text-blush/75">
             He leído y acepto la{' '}
             <a
-              href="/politica-privacidad.html"
+              href="/politica-privacidad/"
               className="link-underline-light font-semibold text-blush"
             >
               Política de privacidad

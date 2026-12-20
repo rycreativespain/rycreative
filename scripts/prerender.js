@@ -1,12 +1,13 @@
 import { createElement, StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
 
 const rootDirectory = process.cwd()
-const outputPath = path.join(rootDirectory, 'dist', 'index.html')
+const distributionDirectory = path.join(rootDirectory, 'dist')
 const rootPlaceholder = '<div id="root"></div>'
+const seoPlaceholder = /<!-- ROUTE_SEO_START -->[\s\S]*?<!-- ROUTE_SEO_END -->/
 const vite = await createServer({
   appType: 'custom',
   logLevel: 'error',
@@ -14,20 +15,44 @@ const vite = await createServer({
 })
 
 try {
-  const { default: App } = await vite.ssrLoadModule('/src/App.jsx')
-  const markup = renderToString(createElement(StrictMode, null, createElement(App)))
-  const html = await readFile(outputPath, 'utf8')
-  const placeholderCount = html.split(rootPlaceholder).length - 1
+  const [{ default: App }, { routes }, { renderSeoHead }] = await Promise.all([
+    vite.ssrLoadModule('/src/App.jsx'),
+    vite.ssrLoadModule('/src/routes.js'),
+    vite.ssrLoadModule('/src/seo.js'),
+  ])
+  const templatePath = path.join(distributionDirectory, 'index.html')
+  const template = await readFile(templatePath, 'utf8')
 
-  if (placeholderCount !== 1) {
-    throw new Error(`Se esperaba encontrar un único contenedor raíz en ${outputPath}.`)
+  if ((template.match(seoPlaceholder) ?? []).length !== 1) {
+    throw new Error(`Se esperaba encontrar un único bloque SEO en ${templatePath}.`)
   }
 
-  await writeFile(
-    outputPath,
-    html.replace(rootPlaceholder, `<div id="root">${markup}</div>`),
-    'utf8',
-  )
+  for (const route of routes) {
+    const outputDirectory = path.join(
+      distributionDirectory,
+      ...route.path.split('/').filter(Boolean),
+    )
+    const outputPath = path.join(outputDirectory, 'index.html')
+    const markup = renderToString(
+      createElement(
+        StrictMode,
+        null,
+        createElement(App, { pathname: route.path }),
+      ),
+    )
+    const placeholderCount = template.split(rootPlaceholder).length - 1
+
+    if (placeholderCount !== 1) {
+      throw new Error(`Se esperaba encontrar un único contenedor raíz en ${templatePath}.`)
+    }
+
+    const html = template
+      .replace(seoPlaceholder, renderSeoHead(route))
+      .replace(rootPlaceholder, `<div id="root">${markup}</div>`)
+
+    await mkdir(outputDirectory, { recursive: true })
+    await writeFile(outputPath, html, 'utf8')
+  }
 } finally {
   await vite.close()
 }

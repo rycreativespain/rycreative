@@ -254,10 +254,10 @@ export default function Hero() {
       <div className="shell relative z-10 grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-8 lg:pb-20 lg:pt-12 xl:gap-12">
         <div className="relative z-20">
           <Reveal delay={80}>
-            <h1 className="font-display text-[clamp(3.4rem,7.5vw,6.15rem)] font-medium leading-[0.83] tracking-[-0.055em] text-ink">
-              <span className="block">Código con</span>
+            <h1 className="max-w-[780px] font-display text-[clamp(3.3rem,7vw,5.7rem)] font-medium leading-[0.88] tracking-[-0.055em] text-ink">
+              <span className="block">Diseño web,</span>
               <span className="relative inline-block italic">
-                criterio.
+                software
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 320 18"
@@ -272,9 +272,9 @@ export default function Hero() {
                   />
                 </svg>
               </span>
-              <span className="mt-1 block sm:mt-2">Marcas con</span>
+              <span className="mt-1 block sm:mt-2">y branding para</span>
               <span className="relative inline-block italic">
-                alma.
+                tu negocio.
                 <Star className="absolute -right-7 top-1 h-5 w-5 text-lilac sm:-right-10 sm:h-7 sm:w-7" />
               </span>
             </h1>
@@ -282,19 +282,19 @@ export default function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-7 max-w-[510px] text-pretty text-[14px] leading-[1.75] text-ink/68 sm:text-[15.5px]">
-              Estudio boutique de software e identidad visual. Diseñamos plataformas a medida,
-              logotipos y sistemas de marca que hacen que tu negocio se vea —y funcione— como debe, en España y en toda Europa.
+              Ayudamos a pequeñas y medianas empresas de España a presentar mejor lo que hacen, con
+              páginas web, software a medida e identidad visual.
             </p>
           </Reveal>
 
           <Reveal delay={240}>
             <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-              <a href="#servicios" className="btn btn-outline group">
+              <a href="/servicios/" className="btn btn-outline group">
                 Ver servicios
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
-              <a href="#contacto" className="btn btn-dark group">
-                Hablemos de tu proyecto
+              <a href="/contacto/" className="btn btn-dark group">
+                Cuéntanos qué necesitas
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
@@ -308,10 +308,10 @@ export default function Hero() {
               </span>
               <span className="hidden h-3.5 w-px bg-ink/20 sm:block" />
               <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-ink/45 sm:text-[9px]">
-                España · Remoto en toda Europa
+                Para empresas en España
               </span>
               <a
-                href="#servicios"
+                href="/servicios/"
                 className="ml-auto hidden items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/45 transition-colors hover:text-ink lg:flex"
               >
                 Scroll
