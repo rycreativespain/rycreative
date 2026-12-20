@@ -6,9 +6,8 @@ import { navItems, studioConfig } from '../data'
 
 const serviceLinks = [
   'Desarrollo de software',
-  'Diseño de logotipos',
-  'Identidad visual & brandbooks',
-  'UI/UX & design systems',
+  'Branding e identidad visual',
+  'Pack completo para tu negocio',
 ]
 
 const legalLinks = [

@@ -23,7 +23,7 @@ function MarqueeGroup({ hidden = false }) {
 export default function Marquee() {
   return (
     <section
-      aria-label="Desarrollo Web & Software, Diseño de Logotipos, Sistemas de Identidad Visual, Brandbooks y Diseño UI/UX"
+      aria-label="Software a medida, branding e identidad visual, producto digital y estrategia de marca"
       className="marquee relative z-10 border-y border-ink bg-rose py-3.5 sm:py-4"
     >
       <div className="marquee-track">

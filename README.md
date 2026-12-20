@@ -12,6 +12,10 @@ npm run lint
 npm run build
 ```
 
+El build genera HTML estático de la página principal con React Server Rendering y después
+lo hidrata en el navegador para conservar la interactividad. Publica el contenido de `dist/`;
+el servidor de desarrollo (`npm run dev`) sigue usando renderizado del lado del cliente.
+
 ## Antes de publicar
 
 - Busca los marcadores de datos pendientes en `src/`, `public/` e `index.html`.

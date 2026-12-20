@@ -111,10 +111,9 @@ export default function ContactForm() {
             <option value="" disabled>
               Selecciona una opción
             </option>
-            <option value="software">Desarrollo de software</option>
-            <option value="identity">Identidad visual</option>
-            <option value="product-design">Diseño UI/UX</option>
-            <option value="combined">Proyecto combinado</option>
+            <option value="software">Software a medida</option>
+            <option value="branding">Branding e identidad visual</option>
+            <option value="combined">Pack completo: software y branding</option>
             <option value="other">Otro</option>
           </select>
         </div>

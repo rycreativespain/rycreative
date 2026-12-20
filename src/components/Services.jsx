@@ -1,18 +1,14 @@
 import { EditorialImage } from './EditorialImage'
 import Reveal from './Reveal'
-import { ArrowUpRight, BookOpen, Code, LayoutGrid, PenNib, Star } from './Icons'
+import { ArrowUpRight, Code, PenNib, Star } from './Icons'
 import { services } from '../data'
 
 const icons = {
   code: Code,
   pen: PenNib,
-  book: BookOpen,
-  grid: LayoutGrid,
 }
 
 function ServiceFolder({ service, index }) {
-  const Icon = icons[service.icon]
-
   return (
     <Reveal delay={index * 80}>
       <article className="folder-shell group relative flow-root">
@@ -55,7 +51,10 @@ function ServiceFolder({ service, index }) {
               {service.number} / Servicio
             </span>
             <span className="grid h-11 w-11 place-items-center rounded-full border border-ink/25 bg-blush/55 text-ink transition-colors duration-500 group-hover:border-ink group-hover:bg-blush">
-              <Icon className="h-5 w-5" />
+              {service.icons.map((icon) => {
+                const Icon = icons[icon]
+                return <Icon key={icon} className="h-5 w-5" />
+              })}
             </span>
           </div>
 
@@ -110,8 +109,8 @@ export default function Services() {
           <Reveal delay={160}>
             <div className="lg:pb-1">
               <p className="max-w-[400px] text-[13.5px] leading-[1.75] text-ink/60">
-                Dos disciplinas, un mismo estándar: pensar antes de diseñar, diseñar antes de
-                construir y documentar todo para que escale.
+                Unimos desarrollo de software e identidad de marca en un mismo proceso: pensamos el
+                producto, definimos su lenguaje visual y construimos ambos para que crezcan juntos.
               </p>
               <span className="mt-5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
                 <Star className="h-3 w-3 text-lilac" />
@@ -121,7 +120,7 @@ export default function Services() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16 lg:gap-x-10 lg:gap-y-14">
+        <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
           {services.map((service, index) => (
             <ServiceFolder key={service.id} service={service} index={index} />
           ))}
