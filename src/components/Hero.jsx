@@ -1,6 +1,6 @@
 import { EditorialImage } from './EditorialImage'
 import Reveal from './Reveal'
-import { ArrowRight, ArrowUpRight, Star } from './Icons'
+import { ArrowUpRight, Star } from './Icons'
 import { heroImages } from '../data'
 
 function BrowserMockup() {
@@ -267,7 +267,7 @@ export default function Hero() {
         className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-sky/50 blur-3xl"
       />
 
-      <div className="shell relative z-10 grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-8 lg:pb-20 lg:pt-12 xl:gap-12">
+      <div className="shell relative z-10 grid gap-8 pb-12 pt-8 sm:pt-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-8 lg:pb-16 lg:pt-10 xl:gap-12">
         <div className="relative z-20">
           <Reveal delay={80}>
             <h1 className="relative isolate font-display text-[clamp(2.8rem,10.8vw,4.6rem)] font-medium leading-[0.94] tracking-[-0.055em] text-ink sm:text-[clamp(3.5rem,7vw,6.15rem)] sm:leading-[0.88]">
@@ -325,14 +325,14 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={160}>
-            <p className="mt-7 max-w-[510px] text-pretty text-[14px] leading-[1.75] text-ink/68 sm:text-[15.5px]">
+            <p className="mt-5 max-w-[510px] text-pretty text-[14px] leading-[1.75] text-ink/68 sm:text-[15.5px]">
               Ayudamos a pequeñas y medianas empresas a presentar mejor lo que hacen, con páginas
               web, software a medida e identidad visual.
             </p>
           </Reveal>
 
           <Reveal delay={240}>
-            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <a href="#contacto" className="btn btn-dark group w-full sm:w-auto">
                 Cuéntanos qué necesitas
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -341,22 +341,11 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={320}>
-            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-ink/15 pt-5">
+            <div className="mt-6 border-t border-ink/15 pt-4">
               <span className="flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/55 sm:text-[9px]">
                 <Star className="h-3.5 w-3.5 text-lilac" />
                 Diseño + código bajo el mismo techo
               </span>
-              <span className="hidden h-3.5 w-px bg-ink/20 sm:block" />
-              <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-ink/45 sm:text-[9px]">
-                España · Remoto en toda Europa
-              </span>
-              <a
-                href="#servicios"
-                className="ml-auto hidden items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/45 transition-colors hover:text-ink lg:flex"
-              >
-                Scroll
-                <ArrowRight className="h-3 w-3 rotate-90" />
-              </a>
             </div>
           </Reveal>
         </div>

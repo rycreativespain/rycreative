@@ -4,7 +4,7 @@ import { processSteps } from '../data'
 
 export default function Process() {
   return (
-    <section id="proceso" className="relative overflow-hidden border-y border-ink bg-sky py-20 sm:py-24 lg:py-28">
+    <section id="proceso" className="relative overflow-hidden border-y border-ink bg-sky py-14 sm:py-16 lg:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(31,37,71,0.22)_0.7px,transparent_0.7px)] [background-size:20px_20px]"
@@ -19,7 +19,7 @@ export default function Process() {
       />
 
       <div className="shell relative z-10">
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-12">
           <Reveal delay={80}>
             <h2 className="max-w-[760px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
               Un proceso claro,
@@ -33,7 +33,7 @@ export default function Process() {
                 Trabajamos en ciclos cortos, con entregables visibles y una sola conversación de
                 principio a fin. Sabes qué está pasando y por qué.
               </p>
-              <span className="mt-5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
+              <span className="mt-4 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
                 <Star className="h-3 w-3 text-lilac" />
                 Un equipo · Cero intermediarios
               </span>
@@ -41,7 +41,7 @@ export default function Process() {
           </Reveal>
         </div>
 
-        <div className="relative mt-14 lg:mt-16">
+        <div className="relative mt-10 lg:mt-12">
           <div
             aria-hidden="true"
             className="absolute bottom-2 left-[13px] top-2 w-px bg-ink/20 lg:left-0 lg:top-[13px] lg:h-px lg:w-full"
@@ -49,7 +49,7 @@ export default function Process() {
           <div className="grid gap-0 lg:grid-cols-5">
             {processSteps.map((step, index) => (
               <Reveal key={step.number} delay={index * 80}>
-                <div className="group relative pb-9 pl-11 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-11">
+                <div className="group relative pb-7 pl-11 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-8">
                   <span className="absolute left-0 top-0 z-10 grid h-[27px] w-[27px] place-items-center rounded-full border border-ink bg-blush font-mono text-[7px] font-medium tracking-[0.08em] text-ink transition-colors duration-300 group-hover:bg-lilac lg:top-0">
                     {step.number}
                   </span>
@@ -74,7 +74,7 @@ export default function Process() {
         </div>
 
         <Reveal delay={120}>
-          <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-ink/20 pt-5 sm:flex-row sm:items-center lg:mt-16">
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-ink/20 pt-4 sm:flex-row sm:items-center lg:mt-12">
             <p className="max-w-[540px] font-display text-[22px] italic leading-[1.3] text-ink/70">
               Sin handoffs eternos. Sin sorpresas. Solo trabajo bien hecho.
             </p>

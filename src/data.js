@@ -4,7 +4,6 @@ const unsplash = (id, width = 1400) =>
 export const navItems = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Servicios', href: '#servicios' },
-  { label: 'Diagnóstico', href: '#diagnostico' },
   { label: 'Trabajo reciente', href: '#trabajo' },
   { label: 'Testimonio', href: '#testimonio' },
   { label: 'Proceso', href: '#proceso' },
@@ -79,53 +78,6 @@ export const services = [
     imageAlt: 'Diseño de producto digital junto a un sistema visual de marca',
     fallback: 'ui',
     label: 'PRODUCTO + MARCA',
-  },
-]
-
-export const painPoints = [
-  {
-    id: 'idea',
-    number: '01',
-    tag: 'SOFTWARE',
-    title: 'De la idea al producto',
-    text: 'Tienes la idea, pero todavía no has encontrado la forma de convertirla en un producto digital.',
-    icon: 'cube',
-    color: '#FCE9F0',
-    rotate: '-2.4deg',
-    offset: 'lg:mt-3',
-  },
-  {
-    id: 'product',
-    number: '02',
-    tag: 'PRODUCTO',
-    title: 'Una experiencia a la altura',
-    text: 'Tu software funciona, aunque la experiencia de usuario ya no está a la altura de lo que vendes.',
-    icon: 'cursor',
-    color: '#C7D6EB',
-    rotate: '2.1deg',
-    offset: 'lg:-mt-2',
-  },
-  {
-    id: 'brand',
-    number: '03',
-    tag: 'IDENTIDAD',
-    title: 'Una marca que evolucione',
-    text: 'Tu marca creció, pero el logo y el sistema visual se quedaron tres pasos atrás.',
-    icon: 'compass',
-    color: '#E5C9D7',
-    rotate: '-1.5deg',
-    offset: 'lg:mt-5',
-  },
-  {
-    id: 'system',
-    number: '04',
-    tag: 'SISTEMA',
-    title: 'Coherencia en cada pieza',
-    text: 'Cada pieza de tu identidad se diseñó por separado. Falta un sistema que las ordene.',
-    icon: 'layers',
-    color: '#FCE9F0',
-    rotate: '2.8deg',
-    offset: 'lg:mt-1',
   },
 ]
 

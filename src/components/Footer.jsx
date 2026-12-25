@@ -49,8 +49,8 @@ export default function Footer() {
         className="pointer-events-none absolute right-[9%] top-20 hidden h-10 w-10 text-lilac/80 lg:block"
       />
 
-      <div className="shell relative z-10 pb-10 pt-20 sm:pt-24 lg:pb-12 lg:pt-28">
-        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div className="shell relative z-10 pb-8 pt-14 sm:pt-16 lg:pb-10 lg:pt-20">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <span className="ml-1 flex items-center gap-2 rounded-full border border-blush/25 px-3 py-1 font-mono text-[7px] uppercase tracking-[0.14em] text-blush/75">
@@ -59,18 +59,18 @@ export default function Footer() {
               </span>
             </div>
 
-            <h2 className="mt-7 max-w-[760px] font-display text-[clamp(3.2rem,6.3vw,6.2rem)] font-medium leading-[0.9] tracking-[-0.055em] text-blush">
+            <h2 className="mt-5 max-w-[760px] font-display text-[clamp(3.2rem,6.3vw,6.2rem)] font-medium leading-[0.9] tracking-[-0.055em] text-blush">
               Hagamos algo
               <br />
               <span className="italic text-lilac">que dure.</span>
             </h2>
 
-            <p className="mt-7 max-w-[470px] text-[14px] leading-[1.75] text-blush/75">
+            <p className="mt-5 max-w-[470px] text-[14px] leading-[1.75] text-blush/75">
               Cuéntanos qué tienes en mente. Te respondemos en las próximas 48 horas laborables
               con preguntas, criterio y un siguiente paso claro.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="mailto:hola@rycreative.es"
                 className="group inline-flex items-center gap-3 rounded-full bg-blush px-5 py-3 text-[13px] font-semibold text-ink transition-all duration-300 hover:bg-lilac hover:shadow-[4px_4px_0_#FCE9F0]"
@@ -93,7 +93,7 @@ export default function Footer() {
               {copied ? 'Email copiado al portapapeles' : ''}
             </span>
 
-            <address className="mt-10 flex flex-col gap-3 border-t border-blush/25 pt-5 not-italic">
+            <address className="mt-8 flex flex-col gap-3 border-t border-blush/25 pt-4 not-italic">
               <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-blush/70">
                 <MapPin className="h-3.5 w-3.5 text-lilac" />
                 España · Trabajo remoto en toda Europa
@@ -110,7 +110,7 @@ export default function Footer() {
           <ContactForm />
         </div>
 
-        <div className="mt-16 grid gap-10 border-t border-blush/25 pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="mt-12 grid gap-8 border-t border-blush/25 pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div>
             <h3 className="font-mono text-[9px] uppercase tracking-[0.16em] text-blush/70">
               Navegación
@@ -183,7 +183,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-6 border-t border-blush/25 pt-6 sm:flex-row sm:items-center sm:justify-between lg:mt-16">
+        <div className="mt-10 flex flex-col gap-4 border-t border-blush/25 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-12">
           <Logo light />
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[8px] uppercase tracking-[0.12em] text-blush/70">
             <span>© RY Creative</span>
@@ -203,7 +203,7 @@ export default function Footer() {
       </div>
 
       <div aria-hidden="true" className="relative overflow-hidden border-t border-blush/15">
-        <div className="pointer-events-none flex select-none justify-center overflow-hidden pt-8">
+        <div className="pointer-events-none flex select-none justify-center overflow-hidden pt-5">
           <span className="font-display text-[clamp(8rem,25vw,22rem)] font-semibold italic leading-[0.6] tracking-[-0.09em] text-blush/[0.055]">
             ry creative<span className="text-lilac/20">.</span>
           </span>

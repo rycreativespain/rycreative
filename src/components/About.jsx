@@ -9,7 +9,7 @@ function PersonCard({ person, index }) {
 
   return (
     <Reveal delay={index * 100}>
-      <article className="h-full rounded-[22px] border border-ink/70 bg-blush p-5 shadow-[8px_9px_0_rgba(31,37,71,0.12)] sm:p-7">
+      <article className="h-full rounded-[22px] border border-ink/70 bg-blush p-4 shadow-[8px_9px_0_rgba(31,37,71,0.12)] sm:p-5">
         <div className="flex items-center gap-4 sm:gap-5">
           {hasPhoto ? (
             <img
@@ -38,11 +38,11 @@ function PersonCard({ person, index }) {
           </div>
         </div>
 
-        <p className="mt-6 min-h-[3.5rem] text-[13px] leading-[1.7] text-ink/75">
+        <p className="mt-4 text-[13px] leading-[1.7] text-ink/75">
           {person.contribution}
         </p>
         {!hasPhoto && (
-          <p className="mt-4 border-t border-ink/15 pt-3 font-mono text-[8px] leading-[1.6] text-ink/65">
+          <p className="mt-3 border-t border-ink/15 pt-2 font-mono text-[8px] leading-[1.6] text-ink/65">
             {person.image}
           </p>
         )}
@@ -72,14 +72,14 @@ export default function About() {
   return (
     <section
       id="quienes-somos"
-      className="relative overflow-hidden border-y border-ink bg-rose py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-y border-ink bg-rose py-14 sm:py-16 lg:py-20"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-20 top-20 h-72 w-72 rounded-full border border-ink/10"
       />
       <div className="shell relative z-10">
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-12">
           <Reveal delay={80}>
             <h2 className="max-w-[780px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
               Desarrollo y marca,
@@ -96,15 +96,15 @@ export default function About() {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:mt-14">
+        <div className="mt-9 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-11">
           {aboutPeople.map((person, index) => (
             <PersonCard key={person.id} person={person} index={index} />
           ))}
         </div>
 
         <Reveal delay={120}>
-          <div className="mt-12 border-y border-ink/20 py-5 sm:mt-14 sm:py-6">
-            <div className="mb-4 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/65">
+          <div className="mt-10 border-y border-ink/20 py-4 sm:mt-12 sm:py-5">
+            <div className="mb-3 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/65">
               <Star className="h-3 w-3 text-ink" />
               Lo que nos guía
             </div>
@@ -124,7 +124,7 @@ export default function About() {
         <Reveal delay={160}>
           <a
             href="#contacto"
-            className="btn btn-dark group mt-8"
+            className="btn btn-dark group mt-6"
           >
             Hablemos de tu proyecto
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

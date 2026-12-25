@@ -1,5 +1,4 @@
 import About from './components/About'
-import Diagnostic from './components/Diagnostic'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
@@ -25,7 +24,6 @@ export default function App() {
         <Hero />
         <Marquee />
         <Services />
-        <Diagnostic />
         <Projects />
         <Testimonial />
         <Process />

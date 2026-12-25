@@ -23,7 +23,7 @@ const stampMask = createStampMask()
 
 export default function Testimonial() {
   return (
-    <section id="testimonio" className="postal-stripes grain relative overflow-hidden border-y border-ink py-20 sm:py-24 lg:py-28">
+    <section id="testimonio" className="postal-stripes grain relative overflow-hidden border-y border-ink py-14 sm:py-16 lg:py-20">
       <div className="shell relative z-10">
         <Reveal>
           <h2 className="mx-auto max-w-[780px] text-center font-display text-[clamp(2.45rem,4.8vw,4.2rem)] font-medium leading-[1] tracking-[-0.04em] text-ink">
@@ -33,7 +33,7 @@ export default function Testimonial() {
 
         {testimonials.map((testimonial, index) => (
           <Reveal key={testimonial.id} delay={120 + index * 100}>
-            <div className="mx-auto mt-12 max-w-[940px] -rotate-[0.65deg] sm:mt-14">
+            <div className="mx-auto mt-8 max-w-[940px] -rotate-[0.65deg] sm:mt-10">
             <div
               className="stamp-card relative bg-blush"
               style={{
@@ -42,7 +42,7 @@ export default function Testimonial() {
                 filter: 'drop-shadow(12px 15px 0 rgba(31,37,71,0.14))',
               }}
             >
-              <div className="relative m-3 border border-dashed border-ink/30 p-5 sm:m-5 sm:p-9 lg:m-6 lg:p-11">
+              <div className="relative m-2 border border-dashed border-ink/30 p-4 sm:m-4 sm:p-7 lg:p-9">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 170 70"
@@ -57,17 +57,17 @@ export default function Testimonial() {
                   />
                 </svg>
 
-                <p className="mt-5 rounded-lg border border-ink/20 bg-sky/50 px-3 py-2 font-mono text-[8px] leading-[1.6] text-ink/75">
+                <p className="mt-4 rounded-lg border border-ink/20 bg-sky/50 px-3 py-2 font-mono text-[8px] leading-[1.6] text-ink/75">
                   {testimonial.verification}
                 </p>
 
-                <Quote className="mt-7 h-8 w-8 text-lilac sm:mt-8 sm:h-9 sm:w-9" />
+                <Quote className="mt-5 h-8 w-8 text-lilac sm:mt-6 sm:h-9 sm:w-9" />
 
-                <blockquote className="mt-4 max-w-[760px] font-display text-[clamp(1.55rem,3.3vw,2.55rem)] font-medium leading-[1.22] tracking-[-0.025em] text-ink">
+                <blockquote className="mt-3 max-w-[760px] font-display text-[clamp(1.55rem,3.3vw,2.55rem)] font-medium leading-[1.22] tracking-[-0.025em] text-ink">
                   {testimonial.quote}
                 </blockquote>
 
-                <div className="mt-9 flex flex-col items-start justify-between gap-7 border-t border-ink/15 pt-6 sm:mt-11 sm:flex-row sm:items-end">
+                <div className="mt-7 flex flex-col items-start justify-between gap-5 border-t border-ink/15 pt-5 sm:mt-8 sm:flex-row sm:items-end">
                   <div className="flex items-center gap-4">
                     <span
                       role="img"
@@ -97,7 +97,7 @@ export default function Testimonial() {
         ))}
 
         <Reveal delay={160}>
-          <p className="mx-auto mt-10 max-w-[520px] text-center font-mono text-[7.5px] uppercase leading-[1.7] tracking-[0.16em] text-ink/45 sm:text-[8px]">
+          <p className="mx-auto mt-7 max-w-[520px] text-center font-mono text-[7.5px] uppercase leading-[1.7] tracking-[0.16em] text-ink/45 sm:text-[8px]">
             Una misma conversación: producto, interfaz y marca
           </p>
         </Reveal>

@@ -43,7 +43,7 @@ function ServiceFolder({ service, index }) {
         </div>
 
         <div
-          className="folder-body relative z-10 mt-[92px] flex min-h-[350px] flex-col rounded-[26px] rounded-tl-[5px] border-[1.5px] border-ink p-6 sm:p-7 lg:p-8"
+          className="folder-body relative z-10 mt-[92px] flex min-h-[320px] flex-col rounded-[26px] rounded-tl-[5px] border-[1.5px] border-ink p-5 sm:p-6 lg:p-7"
           style={{ backgroundColor: service.color }}
         >
           <div className="flex items-start justify-between">
@@ -58,7 +58,7 @@ function ServiceFolder({ service, index }) {
             </span>
           </div>
 
-          <div className="mt-11 sm:mt-12">
+          <div className="mt-8 sm:mt-9">
             <h3 className="max-w-[340px] font-display text-[30px] font-medium leading-[1.03] tracking-[-0.035em] text-ink sm:text-[33px]">
               {service.title}
             </h3>
@@ -87,7 +87,7 @@ function ServiceFolder({ service, index }) {
 
 export default function Services() {
   return (
-    <section id="servicios" className="relative overflow-hidden bg-blush py-20 sm:py-24 lg:py-28">
+    <section id="servicios" className="relative overflow-hidden bg-blush pb-6 pt-14 sm:pb-6 sm:pt-16 lg:pb-6 lg:pt-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-16 top-24 h-64 w-64 rounded-full border border-ink/10"
@@ -98,7 +98,7 @@ export default function Services() {
       />
 
       <div className="shell relative z-10">
-        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-12">
           <Reveal delay={80}>
             <h2 className="max-w-[760px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.96] tracking-[-0.045em] text-ink">
               Lo que hacemos,
@@ -112,7 +112,7 @@ export default function Services() {
                 Unimos desarrollo de software e identidad de marca en un mismo proceso: pensamos el
                 producto, definimos su lenguaje visual y construimos ambos para que crezcan juntos.
               </p>
-              <span className="mt-5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
+              <span className="mt-4 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
                 <Star className="h-3 w-3 text-lilac" />
                 Del primer trazo al último deploy
               </span>
@@ -120,14 +120,14 @@ export default function Services() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
+        <div className="mt-10 grid gap-x-6 gap-y-8 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
           {services.map((service, index) => (
             <ServiceFolder key={service.id} service={service} index={index} />
           ))}
         </div>
 
         <Reveal>
-          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-ink/20 pt-5 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-ink/20 pt-4 sm:flex-row sm:items-center">
             <p className="font-mono text-[8px] uppercase tracking-[0.15em] text-ink/45">
               Cada proyecto empieza con una conversación.
             </p>

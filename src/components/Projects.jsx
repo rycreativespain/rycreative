@@ -1,97 +1,140 @@
+import { useRef, useState } from 'react'
 import { EditorialImage } from './EditorialImage'
 import Reveal from './Reveal'
-import { ArrowUpRight, Star } from './Icons'
-import { projects } from '../data'
+import { ArrowRight, ArrowUpRight } from './Icons'
+import { heroImages, projects, services } from '../data'
 
-function ProjectCard({ project, index }) {
+const webSoftwareCards = [
+  { src: projects[0].image, alt: 'Imagen genérica de una plataforma web' },
+  { src: projects[2].image, alt: 'Imagen genérica de una interfaz digital' },
+  { src: services[0].image, alt: 'Imagen genérica de un panel de software' },
+]
+
+const brandingCards = [
+  { src: projects[1].image, alt: 'Imagen genérica de una identidad visual' },
+  { src: services[1].image, alt: 'Imagen genérica de piezas de branding' },
+  { src: heroImages.identity, alt: 'Imagen genérica de diseño de marca' },
+]
+
+function ProjectDeck({ title, cards, color }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const swipeStartX = useRef(null)
+
+  const showNext = () => setActiveIndex((index) => (index + 1) % cards.length)
+  const showPrevious = () => setActiveIndex((index) => (index - 1 + cards.length) % cards.length)
+
+  function handleTouchStart(event) {
+    swipeStartX.current = event.touches[0]?.clientX ?? null
+  }
+
+  function handleTouchEnd(event) {
+    if (swipeStartX.current === null) return
+
+    const endX = event.changedTouches[0]?.clientX
+    if (endX === undefined) {
+      swipeStartX.current = null
+      return
+    }
+
+    const distance = endX - swipeStartX.current
+    swipeStartX.current = null
+
+    if (distance < -40) showNext()
+    if (distance > 40) showPrevious()
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      showNext()
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      showPrevious()
+    }
+  }
+
   return (
-    <Reveal delay={index * 100}>
-      <article className="project-card group">
-        <div className="relative">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-2 translate-y-2 rounded-[20px] border border-ink/50 transition-transform duration-500 ease-out group-hover:translate-x-2.5 group-hover:translate-y-2.5"
-            style={{ backgroundColor: project.color }}
-          />
-          <div className="relative overflow-hidden rounded-[20px] border border-ink bg-blush">
-            <EditorialImage
-              src={project.image}
-              alt={project.imageAlt}
-              variant={project.fallback}
-              className="project-media aspect-[4/3] w-full"
-            />
-            <div className="absolute left-3 top-3 flex items-center gap-2">
-              <span className="rounded-full border border-ink/20 bg-blush/90 px-2.5 py-1 font-mono text-[6.5px] uppercase tracking-[0.16em] text-ink/60 backdrop-blur-sm">
-                Caso / {project.number}
-              </span>
-              {project.conceptual && (
-                <span className="rounded-full border border-ink/20 bg-lilac px-2.5 py-1 font-mono text-[6.5px] uppercase tracking-[0.12em] text-ink">
-                  Proyecto conceptual
-                </span>
-              )}
-            </div>
-            <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
-              <span className="rounded-full border border-blush/25 bg-ink/55 px-2.5 py-1 font-mono text-[6.5px] uppercase tracking-[0.15em] text-blush/85 backdrop-blur-sm">
-                {project.year}
-              </span>
-              <a
-                href="#contacto"
-                aria-label={`Hablemos sobre un proyecto como ${project.name}`}
-                className="project-arrow grid h-10 w-10 place-items-center rounded-full border border-ink/20 bg-blush text-ink"
-              >
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-        </div>
+    <div>
+      <div
+        role="group"
+        aria-roledescription="carrusel"
+        aria-label={`${title}: tarjeta ${activeIndex + 1} de ${cards.length}`}
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => {
+          swipeStartX.current = null
+        }}
+        className="group/deck relative mx-auto aspect-[0.76] w-full max-w-[250px] touch-pan-y cursor-grab select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink active:cursor-grabbing"
+      >
+        {cards.map((card, index) => {
+          const position = (index - activeIndex + cards.length) % cards.length
 
-        <div className="mt-6">
-          <div className="flex items-center justify-between gap-4 border-b border-ink/20 pb-3">
-            <span className="font-mono text-[7.5px] uppercase tracking-[0.16em] text-ink/40">
-              Nº {project.number} / {project.year}
-            </span>
-            <div className="flex flex-wrap justify-end gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-ink/20 px-2 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.1em] text-ink/50"
-                >
-                  {tag}
-                </span>
-              ))}
+          return (
+            <div
+              key={card.src}
+              aria-hidden={position !== 0}
+              className={`absolute inset-[3%] transition-transform duration-500 ease-out ${
+                position === 0
+                  ? `z-30 rotate-[1.5deg] ${color.front}`
+                  : position === 1
+                    ? `z-20 rotate-[6deg] ${color.middle}`
+                    : `z-10 rotate-[10deg] ${color.back}`
+              }`}
+              style={{
+                transform: `translate(${position * 14}px, ${position * -8}px) rotate(${position === 0 ? 1.5 : position === 1 ? 6 : 10}deg) scale(${1 - position * 0.035})`,
+              }}
+            >
+              <div className="h-full overflow-hidden rounded-[22px] border border-ink/40 p-1.5 shadow-[8px_10px_0_rgba(31,37,71,0.08)]">
+                <EditorialImage
+                  src={card.src}
+                  alt={card.alt}
+                  variant="ui"
+                  className="h-full w-full rounded-[16px]"
+                  overlay={false}
+                />
+              </div>
             </div>
-          </div>
-          <div className="mt-4 flex items-start justify-between gap-4">
-            <div>
-              <h3 className="font-display text-[32px] font-medium leading-none tracking-[-0.03em] text-ink">
-                {project.name}
-              </h3>
-              <p className="mt-2 text-[12.5px] font-medium text-ink/60">{project.category}</p>
-            </div>
-            <span className="mt-1 hidden h-2 w-2 shrink-0 rounded-full sm:block" style={{ backgroundColor: project.color }} />
-          </div>
-          <p className="mt-3 max-w-[340px] font-display text-[17px] italic leading-[1.4] text-ink/55">
-            {project.note}
-          </p>
-          <p className="mt-4 rounded-lg border border-ink/20 bg-sky/35 px-3 py-2 font-mono text-[8px] leading-[1.6] text-ink/75">
-            {project.provisionalNote}
-          </p>
-        </div>
-      </article>
-    </Reveal>
+          )
+        })}
+      </div>
+      <div className="mt-3 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={showPrevious}
+          aria-label={`Ver tarjeta anterior de ${title}`}
+          className="grid h-7 w-7 place-items-center rounded-full border border-ink/30 text-ink transition-colors hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <ArrowRight className="h-3 w-3 rotate-180" />
+        </button>
+        <span aria-live="polite" className="font-mono text-[7px] uppercase tracking-[0.12em] text-ink/50">
+          {activeIndex + 1} / {cards.length}
+        </span>
+        <button
+          type="button"
+          onClick={showNext}
+          aria-label={`Ver siguiente tarjeta de ${title}`}
+          className="grid h-7 w-7 place-items-center rounded-full border border-ink/30 text-ink transition-colors hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <ArrowRight className="h-3 w-3" />
+        </button>
+      </div>
+    </div>
   )
 }
 
 export default function Projects() {
   return (
-    <section id="trabajo" className="relative overflow-hidden bg-blush py-20 sm:py-24 lg:py-28">
+    <section id="trabajo" className="relative overflow-hidden bg-blush pb-14 pt-6 sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-20 bottom-16 h-64 w-64 rounded-full border border-ink/10"
       />
 
       <div className="shell relative z-10">
-        <div className="mb-8 flex justify-end lg:mb-10">
+        <div className="mb-5 flex justify-end sm:mb-6">
           <a
             href="mailto:hola@rycreative.es?subject=Quiero%20ver%20el%20portfolio%20completo"
             className="link-underline flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/65 transition-colors hover:text-ink"
@@ -101,7 +144,7 @@ export default function Projects() {
           </a>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-12">
           <Reveal delay={80}>
             <h2 className="max-w-[760px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
               Diseño y código,
@@ -115,36 +158,48 @@ export default function Projects() {
                 Casos donde estrategia, interfaz e identidad se pensaron juntos. Menos piezas
                 sueltas. Más sistemas que funcionan.
               </p>
-              <span className="mt-5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
-                <Star className="h-3 w-3 text-lilac" />
-                Selección provisional
-              </span>
             </div>
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-8 lg:mt-12 lg:gap-12">
+          <Reveal delay={80}>
+            <div className="flex flex-col">
+              <ProjectDeck
+                title="web y software"
+                cards={webSoftwareCards}
+                color={{
+                  back: 'bg-[#e5edf4]',
+                  middle: 'bg-[#dce8f0]',
+                  front: 'bg-[#edf4f5]',
+                }}
+              />
+              <h3 className="mt-3 font-display text-[17px] leading-[1.05] tracking-[-0.03em] text-ink sm:mt-4 sm:text-[22px]">
+                Ejemplos de
+                <br />
+                WEB Y SOFTWARE
+              </h3>
+            </div>
+          </Reveal>
+          <Reveal delay={160}>
+            <div className="flex flex-col">
+              <h3 className="mb-3 font-display text-[17px] leading-[1.05] tracking-[-0.03em] text-ink sm:mb-4 sm:text-[22px]">
+                Ejemplos de
+                <br />
+                BRANDING
+              </h3>
+              <ProjectDeck
+                title="branding"
+                cards={brandingCards}
+                color={{
+                  back: 'bg-[#f0e2e8]',
+                  middle: 'bg-[#ead8e0]',
+                  front: 'bg-[#f4e8ed]',
+                }}
+              />
+            </div>
+          </Reveal>
         </div>
-
-        <Reveal>
-          <div className="mt-16 flex flex-col items-start justify-between gap-5 border-t border-ink/20 pt-5 sm:flex-row sm:items-center">
-            <p className="max-w-[480px] font-display text-[22px] italic leading-[1.3] text-ink/70">
-              ¿Tu proyecto podría estar aquí?
-            </p>
-            <a
-              href="#contacto"
-              className="group flex items-center gap-3 text-[12px] font-semibold text-ink"
-            >
-              Hablemos
-              <span className="grid h-10 w-10 place-items-center rounded-full border border-ink/60 transition-all duration-300 group-hover:bg-ink group-hover:text-blush">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </a>
-          </div>
-        </Reveal>
       </div>
     </section>
   )

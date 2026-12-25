@@ -316,40 +316,6 @@
     transform: rotate(-8deg);
   }
 
-  .diag-card {
-    transform: rotate(var(--rotate, 0deg));
-    transition:
-      transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 500ms ease;
-  }
-
-  .diag-card:hover {
-    transform: translateY(-9px) rotate(0deg);
-    box-shadow: 0 20px 38px -20px rgba(0, 0, 0, 0.45);
-    z-index: 10;
-  }
-
-  .project-media img {
-    transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .project-card:hover .project-media img {
-    transform: scale(1.045);
-  }
-
-  .project-arrow {
-    transition:
-      transform 350ms ease,
-      background-color 350ms ease,
-      color 350ms ease;
-  }
-
-  .project-card:hover .project-arrow {
-    transform: translate(2px, -2px);
-    background-color: #1f2547;
-    color: #fce9f0;
-  }
-
   .text-outline {
     color: transparent;
     -webkit-text-stroke: 1px rgba(31, 37, 71, 0.22);
