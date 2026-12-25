@@ -79,7 +79,7 @@ export default function Process() {
               Sin handoffs eternos. Sin sorpresas. Solo trabajo bien hecho.
             </p>
             <a
-              href="/contacto/"
+              href="#contacto"
               className="group flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors hover:text-ink/65"
             >
               Empezar un proyecto

@@ -2,9 +2,14 @@ const unsplash = (id, width = 1400) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`
 
 export const navItems = [
-  { label: 'Servicios', href: '/servicios/' },
-  { label: 'Sobre nosotros', href: '/sobre-nosotros/' },
-  { label: 'Contacto', href: '/contacto/' },
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Diagnóstico', href: '#diagnostico' },
+  { label: 'Trabajo reciente', href: '#trabajo' },
+  { label: 'Testimonio', href: '#testimonio' },
+  { label: 'Proceso', href: '#proceso' },
+  { label: 'Quiénes somos', href: '#quienes-somos' },
+  { label: 'Contacto', href: '#contacto' },
 ]
 
 export const studioConfig = {
@@ -31,7 +36,7 @@ export const services = [
     title: 'Desarrollo de software a medida',
     shortTitle: 'Software a medida',
     description:
-      'Aplicaciones web, plataformas y sistemas internos desarrollados para los procesos de tu empresa.',
+      'Web apps, plataformas y sistemas internos que resuelven problemas reales y están preparados para crecer con tu negocio.',
     tags: 'Producto · Web app · Sistemas',
     icons: ['code'],
     color: '#E5C9D7',
@@ -39,9 +44,7 @@ export const services = [
     image: unsplash('photo-1551288049-bebda4e38f71', 900),
     imageAlt: 'Dashboard de software con métricas y gráficos en una pantalla',
     fallback: 'software',
-    note: 'Una operación compleja, convertida en una experiencia simple.',
     label: 'PLATAFORMA / DEMO',
-    href: '/servicios/software-a-medida/',
   },
   {
     id: 'branding',
@@ -50,7 +53,7 @@ export const services = [
     title: 'Identidad visual y branding',
     shortTitle: 'Branding',
     description:
-      'Definimos una identidad visual reconocible, desde la dirección creativa hasta sus aplicaciones.',
+      'Creamos sistemas de marca con estrategia, logotipo y una identidad visual coherente para que tu negocio se reconozca y crezca.',
     tags: 'Estrategia · Identidad visual · Brandbook',
     icons: ['pen'],
     color: '#C7D6EB',
@@ -59,16 +62,15 @@ export const services = [
     imageAlt: 'Papelería y piezas impresas de un sistema de identidad visual',
     fallback: 'identity',
     label: 'SISTEMA DE MARCA',
-    href: '/servicios/branding/',
   },
   {
     id: 'complete-business',
     number: '03',
     code: 'PACK COMPLETO',
-    title: 'Pack web + marca para tu negocio',
+    title: 'Todo tu negocio, en una misma dirección',
     shortTitle: 'Pack completo',
     description:
-      'Diseñamos la web y la identidad visual de tu negocio en un mismo proyecto, con una dirección compartida.',
+      'Unimos software a medida y branding en una solución integral: producto digital e identidad visual pensados para funcionar como un solo negocio.',
     tags: 'Software · Branding · Experiencia digital',
     icons: ['code', 'pen'],
     color: '#FCE9F0',
@@ -77,7 +79,6 @@ export const services = [
     imageAlt: 'Diseño de producto digital junto a un sistema visual de marca',
     fallback: 'ui',
     label: 'PRODUCTO + MARCA',
-    href: '/servicios/web-y-marca/',
   },
 ]
 
@@ -140,6 +141,7 @@ export const projects = [
     imageAlt: 'Interfaz de una plataforma digital en una pantalla de computadora',
     fallback: 'software',
     color: '#C7D6EB',
+    note: 'Una operación compleja, convertida en una experiencia simple.',
     conceptual: false,
     provisionalNote: '[TODO: capturas reales / confirmar si es proyecto real o conceptual]',
   },

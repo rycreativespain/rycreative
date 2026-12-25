@@ -72,7 +72,7 @@ function ServiceFolder({ service, index }) {
               {service.tags}
             </span>
             <a
-              href={service.href}
+              href="#contacto"
               aria-label={`Consultar por ${service.title}`}
               className="folder-arrow grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/60 bg-blush/45 text-ink transition-all duration-500 hover:border-ink"
             >
@@ -87,7 +87,7 @@ function ServiceFolder({ service, index }) {
 
 export default function Services() {
   return (
-    <section className="relative overflow-hidden bg-blush py-16 sm:py-20 lg:py-24">
+    <section id="servicios" className="relative overflow-hidden bg-blush py-20 sm:py-24 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-16 top-24 h-64 w-64 rounded-full border border-ink/10"
@@ -100,19 +100,21 @@ export default function Services() {
       <div className="shell relative z-10">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-16">
           <Reveal delay={80}>
-            <h1 className="max-w-[760px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.96] tracking-[-0.045em] text-ink">
-              Servicios para tu web y tu marca
-            </h1>
+            <h2 className="max-w-[760px] font-display text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[0.96] tracking-[-0.045em] text-ink">
+              Lo que hacemos,
+              <br />
+              <span className="italic">bien hecho.</span>
+            </h2>
           </Reveal>
           <Reveal delay={160}>
             <div className="lg:pb-1">
               <p className="max-w-[400px] text-[13.5px] leading-[1.75] text-ink/60">
-                Apoyamos a pequeñas y medianas empresas en España con diseño web, identidad visual y
-                software a medida.
+                Unimos desarrollo de software e identidad de marca en un mismo proceso: pensamos el
+                producto, definimos su lenguaje visual y construimos ambos para que crezcan juntos.
               </p>
               <span className="mt-5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/40">
                 <Star className="h-3 w-3 text-lilac" />
-                De la idea a la puesta en marcha
+                Del primer trazo al último deploy
               </span>
             </div>
           </Reveal>
@@ -130,7 +132,7 @@ export default function Services() {
               Cada proyecto empieza con una conversación.
             </p>
             <a
-              href="/contacto/"
+              href="#contacto"
               className="group flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors hover:text-ink/65"
             >
               Cuéntanos qué necesitas
