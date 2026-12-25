@@ -11,7 +11,7 @@ const icons = {
 function ServiceFolder({ service, index }) {
   return (
     <Reveal delay={index * 80}>
-      <article className="folder-shell group relative flow-root">
+      <article id={`servicio-${service.id}`} className="folder-shell group relative flow-root">
         <div className="folder-photo absolute right-2 top-0 z-0 h-[230px] w-[70%] rotate-[4deg] overflow-hidden rounded-[15px] border border-ink/40 bg-blue shadow-[8px_10px_0_rgba(31,37,71,0.08)] sm:right-4 sm:h-[250px]">
           <EditorialImage
             src={service.image}

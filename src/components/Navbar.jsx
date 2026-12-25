@@ -58,7 +58,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-ink/15 bg-sky/95 backdrop-blur-md transition-shadow duration-300 ${
+      className={`sticky top-0 z-50 border-b border-ink/15 bg-sky transition-shadow duration-300 ${
         scrolled ? 'shadow-[0_10px_28px_rgba(31,37,71,0.08)]' : ''
       }`}
     >
