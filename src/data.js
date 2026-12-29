@@ -3,7 +3,6 @@ const unsplash = (id, width = 1400) =>
 
 export const navItems = [
   { label: 'Inicio', href: '#inicio' },
-  { label: 'Servicios', href: '#servicios' },
   { label: 'Trabajo reciente', href: '#trabajo' },
   { label: 'Testimonio', href: '#testimonio' },
   { label: 'Proceso', href: '#proceso' },

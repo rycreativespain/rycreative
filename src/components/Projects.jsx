@@ -76,7 +76,7 @@ function ProjectDeck({ title, cards, color }) {
             <div
               key={card.src}
               aria-hidden={position !== 0}
-              className={`absolute inset-[3%] transition-transform duration-500 ease-out ${
+              className={`absolute inset-[3%] rounded-[22px] transition-transform duration-500 ease-out ${
                 position === 0
                   ? `z-30 rotate-[1.5deg] ${color.front}`
                   : position === 1
@@ -183,11 +183,6 @@ export default function Projects() {
           </Reveal>
           <Reveal delay={160}>
             <div className="flex flex-col">
-              <h3 className="mb-3 font-display text-[17px] leading-[1.05] tracking-[-0.03em] text-ink sm:mb-4 sm:text-[22px]">
-                Ejemplos de
-                <br />
-                BRANDING
-              </h3>
               <ProjectDeck
                 title="branding"
                 cards={brandingCards}
@@ -197,6 +192,11 @@ export default function Projects() {
                   front: 'bg-[#f4e8ed]',
                 }}
               />
+              <h3 className="mt-3 font-display text-[17px] leading-[1.05] tracking-[-0.03em] text-ink sm:mt-4 sm:text-[22px]">
+                Ejemplos de
+                <br />
+                BRANDING
+              </h3>
             </div>
           </Reveal>
         </div>

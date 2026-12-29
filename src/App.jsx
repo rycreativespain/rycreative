@@ -5,7 +5,6 @@ import Marquee from './components/Marquee'
 import Navbar from './components/Navbar'
 import Process from './components/Process'
 import Projects from './components/Projects'
-import Services from './components/Services'
 import Testimonial from './components/Testimonial'
 
 export default function App() {
@@ -23,7 +22,6 @@ export default function App() {
       <main id="contenido">
         <Hero />
         <Marquee />
-        <Services />
         <Projects />
         <Testimonial />
         <Process />
