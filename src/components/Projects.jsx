@@ -160,7 +160,7 @@ export default function Projects() {
       <div className="shell relative z-10">
         <div className="mb-5 flex justify-end sm:mb-6">
           <a
-            href="mailto:hola@rycreative.es?subject=Quiero%20ver%20el%20portfolio%20completo"
+            href="mailto:rycreative@gmail.com?subject=Quiero%20ver%20el%20portfolio%20completo"
             className="link-underline flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/65 transition-colors hover:text-ink"
           >
             Pedir portfolio completo

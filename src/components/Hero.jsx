@@ -212,18 +212,11 @@ function HeroCollage() {
             para negocios o personal
           </p>
           <div className="relative mx-auto my-1 grid h-[66px] w-[88px] place-items-center sm:my-2 sm:h-[78px]">
-            <svg aria-hidden="true" viewBox="0 0 74 66" className="h-[58px] w-[66px] text-ink sm:h-[68px] sm:w-[76px]" fill="none">
-              <path
-                d="M12 59c3-13 4-32 6-47 9-6 21-3 22 7 1 9-10 15-23 16 12 0 21 8 28 20M29 17c8 12 18 19 32 14-6 10-11 19-15 29"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 -rotate-[4deg] bg-lilac/75 px-1.5 font-display text-[10px] italic leading-none text-ink sm:text-[11px]">
-              creative
-            </span>
+            <img
+              src="/logo.png"
+              alt="Logotipo de RY Creative"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div className="flex justify-center gap-1.5">
             {[

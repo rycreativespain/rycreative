@@ -13,7 +13,7 @@ export const navItems = [
 export const studioConfig = {
   availability: '[TODO: trimestre actual]',
   phone: '[TODO: teléfono real]',
-  foundingYear: '[TODO: año de fundación]',
+  foundingYear: '2026',
 }
 
 export const heroMetrics = {

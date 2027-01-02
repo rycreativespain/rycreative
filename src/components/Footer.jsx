@@ -10,12 +10,6 @@ const serviceLinks = [
   'Pack completo para tu negocio',
 ]
 
-const legalLinks = [
-  { label: 'Aviso legal', href: '/aviso-legal.html' },
-  { label: 'Política de privacidad', href: '/politica-privacidad.html' },
-  { label: 'Política de cookies', href: '/politica-cookies.html' },
-]
-
 export default function Footer() {
   const [copied, setCopied] = useState(false)
   const timeoutRef = useRef(null)
@@ -24,7 +18,7 @@ export default function Footer() {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText('hola@rycreative.es')
+      await navigator.clipboard.writeText('rycreative@gmail.com')
       setCopied(true)
       window.clearTimeout(timeoutRef.current)
       timeoutRef.current = window.setTimeout(() => setCopied(false), 2200)
@@ -72,11 +66,11 @@ export default function Footer() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="mailto:hola@rycreative.es"
+                href="mailto:rycreative@gmail.com"
                 className="group inline-flex items-center gap-3 rounded-full bg-blush px-5 py-3 text-[13px] font-semibold text-ink transition-all duration-300 hover:bg-lilac hover:shadow-[4px_4px_0_#FCE9F0]"
               >
                 <Mail className="h-4 w-4" />
-                hola@rycreative.es
+                rycreative@gmail.com
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <button
@@ -110,7 +104,7 @@ export default function Footer() {
           <ContactForm />
         </div>
 
-        <div className="mt-12 grid gap-8 border-t border-blush/25 pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="mt-12 grid gap-8 border-t border-blush/25 pt-6 sm:grid-cols-2 lg:grid-cols-2 lg:gap-8">
           <div>
             <h3 className="font-mono text-[9px] uppercase tracking-[0.16em] text-blush/70">
               Navegación
@@ -141,7 +135,7 @@ export default function Footer() {
               ))}
             </ul>
             <a
-              href="mailto:hola@rycreative.es?subject=Quiero%20empezar%20un%20proyecto"
+              href="mailto:rycreative@gmail.com?subject=Quiero%20empezar%20un%20proyecto"
               className="group mt-5 flex items-center justify-between gap-4 border-b border-blush/30 pb-3 text-[12px] font-semibold text-blush transition-colors hover:text-lilac"
             >
               Cuéntanos tu proyecto
@@ -151,44 +145,12 @@ export default function Footer() {
             </a>
           </div>
 
-          <div>
-            <h3 className="font-mono text-[9px] uppercase tracking-[0.16em] text-blush/70">
-              Datos legales
-            </h3>
-            <p className="mt-4 text-[12px] leading-[1.8] text-blush/80">
-              [TODO: razón social]
-              <br />
-              [TODO: NIF/CIF]
-              <br />
-              [TODO: dirección]
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-mono text-[9px] uppercase tracking-[0.16em] text-blush/70">
-              Información legal
-            </h3>
-            <ul className="mt-4 space-y-2.5">
-              {legalLinks.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="link-underline-light text-[12px] font-medium text-blush/80 transition-colors hover:text-blush"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-blush/25 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-12">
           <Logo light />
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[8px] uppercase tracking-[0.12em] text-blush/70">
             <span>© RY Creative</span>
-            <span className="hidden h-3 w-px bg-blush/30 sm:block" />
-            <span>Imágenes: Unsplash</span>
           </div>
           <a
             href="#inicio"

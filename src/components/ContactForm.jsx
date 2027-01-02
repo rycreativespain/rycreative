@@ -171,8 +171,8 @@ export default function ContactForm() {
           {status === 'success' && 'Gracias. Tu mensaje se ha enviado correctamente.'}
           {status === 'error' &&
             (import.meta.env.DEV
-              ? 'El formulario aún no está conectado en desarrollo. Escríbenos a hola@rycreative.es.'
-              : 'No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos a hola@rycreative.es.')}
+              ? 'El formulario aún no está conectado en desarrollo. Escríbenos a rycreative@gmail.com.'
+              : 'No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos a rycreative@gmail.com.')}
         </p>
       </form>
     </div>

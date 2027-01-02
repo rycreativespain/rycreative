@@ -88,8 +88,8 @@ export default function About() {
           <Reveal delay={160}>
             <p className="max-w-[440px] text-[13.5px] leading-[1.8] text-ink/75">
               Fundamos RY Creative para reunir desarrollo de producto e identidad visual en un
-              mismo estudio. Desde [TODO: ciudad/país], trabajamos juntos en cada proyecto y hablamos
-              contigo directamente, sin intermediarios. Empezamos en [TODO: año de fundación].
+              mismo estudio. Desde Barcelona, España, trabajamos juntos en cada proyecto y hablamos
+              contigo directamente, sin intermediarios. Empezamos en 2026.
             </p>
           </Reveal>
         </div>
