@@ -1,4 +1,3 @@
-import { StudioSeal } from './Brand'
 import Reveal from './Reveal'
 import { Quote } from './Icons'
 import { testimonials } from '../data'
@@ -57,11 +56,7 @@ export default function Testimonial() {
                   />
                 </svg>
 
-                <p className="mt-4 rounded-lg border border-ink/20 bg-sky/50 px-3 py-2 font-mono text-[8px] leading-[1.6] text-ink/75">
-                  {testimonial.verification}
-                </p>
-
-                <Quote className="mt-5 h-8 w-8 text-lilac sm:mt-6 sm:h-9 sm:w-9" />
+                <Quote className="mt-4 h-8 w-8 text-lilac sm:mt-6 sm:h-9 sm:w-9" />
 
                 <blockquote className="mt-3 max-w-[760px] font-display text-[clamp(1.55rem,3.3vw,2.55rem)] font-medium leading-[1.22] tracking-[-0.025em] text-ink">
                   {testimonial.quote}
@@ -69,13 +64,23 @@ export default function Testimonial() {
 
                 <div className="mt-7 flex flex-col items-start justify-between gap-5 border-t border-ink/15 pt-5 sm:mt-8 sm:flex-row sm:items-end">
                   <div className="flex items-center gap-4">
-                    <span
-                      role="img"
-                      aria-label={`Iniciales de ${testimonial.name}; foto pendiente de confirmar`}
-                      className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink/30 bg-sky font-display text-[17px] italic text-ink"
-                    >
-                      {testimonial.initials}
-                    </span>
+                    {testimonial.image ? (
+                      <img
+                        src={testimonial.image}
+                        alt={testimonial.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-12 w-12 shrink-0 rounded-full border border-ink/30 object-cover"
+                      />
+                    ) : (
+                      <span
+                        role="img"
+                        aria-label={`Iniciales de ${testimonial.name}`}
+                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink/30 bg-sky font-display text-[17px] italic text-ink"
+                      >
+                        {testimonial.initials}
+                      </span>
+                    )}
                     <div>
                       <p className="font-display text-[22px] italic leading-none text-ink">
                         {testimonial.name}
@@ -86,9 +91,6 @@ export default function Testimonial() {
                     </div>
                   </div>
 
-                  <div className="self-end">
-                    <StudioSeal className="h-[88px] w-[88px] sm:h-[96px] sm:w-[96px]" />
-                  </div>
                 </div>
               </div>
             </div>

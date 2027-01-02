@@ -38,10 +38,13 @@ a:focus-visible {
 }
 
 .legal-header a {
-  font-family: Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 700;
   text-decoration: none;
+}
+
+.legal-logo {
+  width: 10rem;
+  height: 4rem;
+  object-fit: cover;
 }
 
 main {

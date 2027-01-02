@@ -130,36 +130,38 @@ export const projects = [
 
 export const testimonials = [
   {
-    id: 'carla-mendez',
+    id: 'jose-miguel-bandera-express',
     quote:
-      '“RY CREATIVE no diseñó solo nuestra plataforma: ordenó la forma en que pensamos el producto. Hoy tenemos un sistema que escala y una marca que, por fin, se siente nuestra.”',
-    name: 'Carla Méndez',
-    role: '[TODO: cargo y empresa]',
-    initials: 'CM',
-    verification: '[TODO: confirmar testimonio real, foto y empresa]',
+      '“Necesitábamos mucho más que una tienda online: nuestras operaciones combinan pedidos, logística y ventas de alimentos, electrodomésticos y otros productos, y el proceso tenía que funcionar sin fricciones. RY Creative entendió toda la operación y construyó una plataforma sólida, a medida y fácil de gestionar. Hoy tenemos un sistema robusto que nos permite trabajar con más control, agilidad y capacidad de crecimiento.”',
+    name: 'José Miguel',
+    role: 'CEO · Bandera Express',
+    initials: 'JM',
+    image: '/Jose.png',
+    imageAlt: 'Retrato de José Miguel, CEO de Bandera Express',
   },
 ]
 
 export const aboutPeople = [
   {
     id: 'yasdiel',
-    name: 'Yasdiel',
-    role: 'Desarrollo y producto',
-    contribution: 'Convierte ideas complejas en productos digitales claros y útiles.',
+    name: 'Yasdiel Alejandro',
+    role: 'Desarrollador de software y diseño web',
+    contribution:
+      'Desarrollador de software, diseñador web y matemático con amplia experiencia transformando ideas complejas en productos digitales útiles, sólidos y preparados para crecer.',
     initials: 'YA',
-    image: '[TODO: ruta de la foto de Yasdiel]',
-    imageAlt: 'Retrato de Yasdiel, responsable de desarrollo y producto de RY Creative',
+    image: '/Yasdiel.png',
+    imageAlt: 'Retrato de Yasdiel Alejandro, responsable de desarrollo y diseño web en RY Creative',
     links: [],
   },
   {
-    id: 'cofundadora',
-    name: '[TODO: nombre de mi esposa]',
-    role: 'Identidad visual y dirección creativa',
-    contribution: 'Da forma a sistemas visuales con intención y coherencia.',
-    initials: '?',
-    image: '[TODO: ruta de la foto de mi esposa]',
-    imageAlt:
-      'Retrato de [TODO: nombre de mi esposa], responsable de identidad visual y dirección creativa',
+    id: 'rocio',
+    name: 'Rocío Reyes',
+    role: 'Diseñadora gráfica y dirección creativa',
+    contribution:
+      'Diseñadora gráfica enfocada en construir identidades memorables y sistemas visuales coherentes que comunican con precisión, transmiten personalidad y hacen crecer la presencia de una marca.',
+    initials: 'RR',
+    image: '/Rocio.png',
+    imageAlt: 'Retrato de Rocío Reyes, responsable de identidad visual y dirección creativa en RY Creative',
     links: [],
   },
 ]

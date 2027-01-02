@@ -6,23 +6,13 @@ export function Logo({ light = false, className = '' }) {
     <a
       href="#inicio"
       aria-label="RY Creative, volver al inicio"
-      className={`group inline-flex items-end gap-2.5 ${className}`}
+      className={`inline-flex shrink-0 ${className}`}
     >
-      <span
-        className={`font-display text-[30px] font-semibold leading-[0.72] tracking-[-0.085em] transition-colors duration-300 ${
-          light ? 'text-blush' : 'text-ink'
-        }`}
-      >
-        ry creative<span className="text-lilac transition-transform duration-500 group-hover:inline-block group-hover:-translate-y-0.5">.</span>
-      </span>
-      <span
-        className={`mb-[1px] hidden font-mono text-[7px] font-medium uppercase leading-[1.3] tracking-[0.16em] sm:block ${
-          light ? 'text-blush/65' : 'text-ink/55'
-        }`}
-      >
-        software
-        <br />e identidad
-      </span>
+      <img
+        src="/logo.png"
+        alt=""
+        className={`h-16 w-40 object-cover ${light ? 'rounded-md bg-blush' : ''}`}
+      />
     </a>
   )
 }

@@ -1,8 +1,6 @@
 import Reveal from './Reveal'
-import { ArrowUpRight, Star } from './Icons'
+import { ArrowUpRight } from './Icons'
 import { aboutPeople } from '../data'
-
-const principles = ['Dos miradas, un equipo', 'Trato directo', 'Cuidar el conjunto']
 
 function PersonCard({ person, index }) {
   const hasPhoto = person.image && !person.image.startsWith('[TODO')
@@ -101,25 +99,6 @@ export default function About() {
             <PersonCard key={person.id} person={person} index={index} />
           ))}
         </div>
-
-        <Reveal delay={120}>
-          <div className="mt-10 border-y border-ink/20 py-4 sm:mt-12 sm:py-5">
-            <div className="mb-3 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.15em] text-ink/65">
-              <Star className="h-3 w-3 text-ink" />
-              Lo que nos guía
-            </div>
-            <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-              {principles.map((principle) => (
-                <li
-                  key={principle}
-                  className="font-display text-[20px] leading-tight text-ink sm:text-[22px]"
-                >
-                  {principle}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
 
         <Reveal delay={160}>
           <a

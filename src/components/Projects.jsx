@@ -5,9 +5,21 @@ import { ArrowRight, ArrowUpRight } from './Icons'
 import { heroImages, projects, services } from '../data'
 
 const webSoftwareCards = [
-  { src: projects[0].image, alt: 'Imagen genérica de una plataforma web' },
-  { src: projects[2].image, alt: 'Imagen genérica de una interfaz digital' },
-  { src: services[0].image, alt: 'Imagen genérica de un panel de software' },
+  {
+    src: '/trabajos/web-1.jpg',
+    alt: 'Captura de la tienda online Pa’La Jaba',
+    href: 'https://palajaba.com',
+  },
+  {
+    src: '/trabajos/web-2.jpg',
+    alt: 'Captura de una aplicación para buscar y comprar productos',
+    href: 'https://banderaexpress.com',
+  },
+  {
+    src: '/trabajos/web-3.jpg',
+    alt: 'Captura de la página web de Dari’s Dental',
+    href: 'https://cudevdesarrollodesoftware.github.io/daris-dental/',
+  },
 ]
 
 const brandingCards = [
@@ -71,6 +83,17 @@ function ProjectDeck({ title, cards, color }) {
       >
         {cards.map((card, index) => {
           const position = (index - activeIndex + cards.length) % cards.length
+          const cardContent = (
+            <div className="h-full overflow-hidden rounded-[22px] border border-ink/40 p-1.5 shadow-[8px_10px_0_rgba(31,37,71,0.08)]">
+              <EditorialImage
+                src={card.src}
+                alt={card.alt}
+                variant="ui"
+                className="h-full w-full rounded-[16px]"
+                overlay={false}
+              />
+            </div>
+          )
 
           return (
             <div
@@ -87,15 +110,16 @@ function ProjectDeck({ title, cards, color }) {
                 transform: `translate(${position * 14}px, ${position * -8}px) rotate(${position === 0 ? 1.5 : position === 1 ? 6 : 10}deg) scale(${1 - position * 0.035})`,
               }}
             >
-              <div className="h-full overflow-hidden rounded-[22px] border border-ink/40 p-1.5 shadow-[8px_10px_0_rgba(31,37,71,0.08)]">
-                <EditorialImage
-                  src={card.src}
-                  alt={card.alt}
-                  variant="ui"
-                  className="h-full w-full rounded-[16px]"
-                  overlay={false}
-                />
-              </div>
+              {position === 0 && card.href ? (
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block h-full rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                >
+                  {cardContent}
+                </a>
+              ) : cardContent}
             </div>
           )
         })}
